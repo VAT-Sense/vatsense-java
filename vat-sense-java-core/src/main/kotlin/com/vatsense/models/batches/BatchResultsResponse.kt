@@ -82,7 +82,9 @@ private constructor(
         fun results(): List<BatchResult> = results.getRequired("results")
 
         /** Returns the raw JSON value of [results]. */
-        @JsonProperty("results") @ExcludeMissing fun _results(): JsonField<List<BatchResult>> = results
+        @JsonProperty("results")
+        @ExcludeMissing
+        fun _results(): JsonField<List<BatchResult>> = results
 
         fun hasMore(): Boolean = hasMore.getRequired("has_more")
 
@@ -117,7 +119,8 @@ private constructor(
                 additionalProperties == other.additionalProperties
         }
 
-        override fun hashCode(): Int = Objects.hash(results, hasMore, nextAfter, additionalProperties)
+        override fun hashCode(): Int =
+            Objects.hash(results, hasMore, nextAfter, additionalProperties)
 
         override fun toString() =
             "Data{results=$results, hasMore=$hasMore, nextAfter=$nextAfter, additionalProperties=$additionalProperties}"

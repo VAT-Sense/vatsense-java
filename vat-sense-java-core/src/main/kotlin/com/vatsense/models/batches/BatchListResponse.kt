@@ -70,7 +70,9 @@ private constructor(
 
         @JsonCreator
         private constructor(
-            @JsonProperty("batches") @ExcludeMissing batches: JsonField<List<Batch>> = JsonMissing.of(),
+            @JsonProperty("batches")
+            @ExcludeMissing
+            batches: JsonField<List<Batch>> = JsonMissing.of(),
             @JsonProperty("has_more")
             @ExcludeMissing
             hasMore: JsonField<Boolean> = JsonMissing.of(),
