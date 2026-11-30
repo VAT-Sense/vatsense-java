@@ -33,6 +33,7 @@ private constructor(
     private val matchPostcode: String?,
     private val matchStreet: String?,
     private val consultationOptional: Boolean?,
+    private val confirmationNumber: Boolean?,
     private val additionalHeaders: Headers,
     private val additionalQueryParams: QueryParams,
 ) : Params {
@@ -84,6 +85,12 @@ private constructor(
      */
     fun consultationOptional(): Optional<Boolean> = Optional.ofNullable(consultationOptional)
 
+    /**
+     * `true` to include a confirmation number in this answer, `false` to leave it out, whatever the
+     * account's request defaults say.
+     */
+    fun confirmationNumber(): Optional<Boolean> = Optional.ofNullable(confirmationNumber)
+
     /** Additional headers to send with the request. */
     fun _additionalHeaders(): Headers = additionalHeaders
 
@@ -112,6 +119,7 @@ private constructor(
         private var matchPostcode: String? = null
         private var matchStreet: String? = null
         private var consultationOptional: Boolean? = null
+        private var confirmationNumber: Boolean? = null
         private var additionalHeaders: Headers.Builder = Headers.builder()
         private var additionalQueryParams: QueryParams.Builder = QueryParams.builder()
 
@@ -126,6 +134,7 @@ private constructor(
             matchPostcode = validateCheckParams.matchPostcode
             matchStreet = validateCheckParams.matchStreet
             consultationOptional = validateCheckParams.consultationOptional
+            confirmationNumber = validateCheckParams.confirmationNumber
             additionalHeaders = validateCheckParams.additionalHeaders.toBuilder()
             additionalQueryParams = validateCheckParams.additionalQueryParams.toBuilder()
         }
@@ -223,6 +232,20 @@ private constructor(
          */
         fun consultationOptional(consultationOptional: Optional<Boolean>) =
             consultationOptional(consultationOptional.getOrNull())
+
+        /**
+         * Set to true to include a confirmation number in this answer, or false to leave it out,
+         * whatever your account's request defaults say. Leave it unset to follow the defaults.
+         */
+        fun confirmationNumber(confirmationNumber: Boolean?) = apply {
+            this.confirmationNumber = confirmationNumber
+        }
+
+        /**
+         * Alias for calling [Builder.confirmationNumber] with `confirmationNumber.orElse(null)`.
+         */
+        fun confirmationNumber(confirmationNumber: Optional<Boolean>) =
+            confirmationNumber(confirmationNumber.getOrNull())
 
         fun additionalHeaders(additionalHeaders: Headers) = apply {
             this.additionalHeaders.clear()
@@ -338,6 +361,7 @@ private constructor(
                 matchPostcode,
                 matchStreet,
                 consultationOptional,
+                confirmationNumber,
                 additionalHeaders.build(),
                 additionalQueryParams.build(),
             )
@@ -357,6 +381,7 @@ private constructor(
                 matchPostcode?.let { put("match_postcode", it) }
                 matchStreet?.let { put("match_street", it) }
                 consultationOptional?.let { put("consultation_optional", it.toString()) }
+                confirmationNumber?.let { put("confirmation_number", it.toString()) }
                 putAll(additionalQueryParams)
             }
             .build()
@@ -376,6 +401,7 @@ private constructor(
             matchPostcode == other.matchPostcode &&
             matchStreet == other.matchStreet &&
             consultationOptional == other.consultationOptional &&
+            confirmationNumber == other.confirmationNumber &&
             additionalHeaders == other.additionalHeaders &&
             additionalQueryParams == other.additionalQueryParams
     }
@@ -391,10 +417,11 @@ private constructor(
             matchPostcode,
             matchStreet,
             consultationOptional,
+            confirmationNumber,
             additionalHeaders,
             additionalQueryParams,
         )
 
     override fun toString() =
-        "ValidateCheckParams{eoriNumber=$eoriNumber, requesterVatNumber=$requesterVatNumber, vatNumber=$vatNumber, matchAddress=$matchAddress, matchCity=$matchCity, matchCompanyName=$matchCompanyName, matchPostcode=$matchPostcode, matchStreet=$matchStreet, consultationOptional=$consultationOptional, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "ValidateCheckParams{eoriNumber=$eoriNumber, requesterVatNumber=$requesterVatNumber, vatNumber=$vatNumber, matchAddress=$matchAddress, matchCity=$matchCity, matchCompanyName=$matchCompanyName, matchPostcode=$matchPostcode, matchStreet=$matchStreet, consultationOptional=$consultationOptional, confirmationNumber=$confirmationNumber, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

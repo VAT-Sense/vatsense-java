@@ -99,6 +99,24 @@ response.data().flatMap(d -> d.consultationNumber()).ifPresent(System.out::print
 
 If you would rather have an answer than wait for a consultation number when VIES is down, add `.consultationOptional(true)`. Where a national register can confirm the number, you get the answer with no consultation number instead of the `412`.
 
+### Confirmation numbers
+
+Answered checks can carry a confirmation number: VAT Sense's signed, dated record of the check. Your account's request defaults decide whether you get one; add `.confirmationNumber(true)` (or `false`) to choose for one request. Look a record up later, free:
+
+```java
+ValidateCheckResponse answer = client.validate().check(
+    ValidateCheckParams.builder()
+        .vatNumber("DE100000016")
+        .confirmationNumber(true)
+        .build()
+);
+
+String number = answer.data().flatMap(d -> d.confirmationNumber()).orElseThrow();
+Confirmation record = client.confirmations().retrieve(number).data();
+System.out.println(record.valid() + " " + record.sourceAnsweredAt());
+System.out.println(record.intact()); // true while the record still matches its signature
+```
+
 ### Check many numbers at once (batches)
 
 A batch checks a list of VAT numbers, as the dashboard's bulk validator does with a file. Batch calls are free and each number checked counts as one request. With a test key the batch is answered from the test numbers and costs nothing.

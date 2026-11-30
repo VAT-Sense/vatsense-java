@@ -226,6 +226,53 @@ internal class BatchesAndWebhooksTest {
         assertThat(result.data().get().confirmationNumber()).contains("VSC-ABC")
     }
 
+    @Test
+    fun validateSendsConfirmationNumber() {
+        stubFor(
+            get(urlPathEqualTo("/validate"))
+                .willReturn(
+                    okJson(
+                        """{"success":true,"code":200,"data":{"valid":true,"confirmation_number":"VS-TEST-5DBG-PYSH-WD3E"}}"""
+                    )
+                )
+        )
+
+        client
+            .validate()
+            .check(
+                ValidateCheckParams.builder()
+                    .vatNumber("DE100000016")
+                    .confirmationNumber(true)
+                    .build()
+            )
+
+        verify(
+            getRequestedFor(urlPathEqualTo("/validate"))
+                .withQueryParam("confirmation_number", equalTo("true"))
+        )
+    }
+
+    @Test
+    fun confirmationsRetrieveReadsTheRecord() {
+        stubFor(
+            get(urlPathEqualTo("/confirmations/VS-TEST-5DBG-PYSH-WD3E"))
+                .willReturn(
+                    okJson(
+                        """{"success":true,"code":200,"data":{"confirmation_number":"VS-TEST-5DBG-PYSH-WD3E","test":true,"kind":"vat","number":"DE100000016","valid":true,"consultation_number":null,"source":"vies","format":2,"intact":true}}"""
+                    )
+                )
+        )
+
+        val record = client.confirmations().retrieve("VS-TEST-5DBG-PYSH-WD3E").data()
+
+        assertThat(record.confirmationNumber()).isEqualTo("VS-TEST-5DBG-PYSH-WD3E")
+        assertThat(record.number()).contains("DE100000016")
+        assertThat(record.valid()).contains(true)
+        assertThat(record.consultationNumber()).isEmpty
+        assertThat(record.format()).contains(2L)
+        assertThat(record.intact()).contains(true)
+    }
+
     private val secret = "whsec_test_secret"
     private val payload =
         """{"id":"evt_1","type":"batch.completed","created":1793365200,"livemode":true,"data":{"object":{"object":"batch"}}}"""

@@ -6,6 +6,8 @@ import com.vatsense.core.ClientOptions
 import com.vatsense.core.getPackageVersion
 import com.vatsense.services.async.BatchServiceAsync
 import com.vatsense.services.async.BatchServiceAsyncImpl
+import com.vatsense.services.async.ConfirmationServiceAsync
+import com.vatsense.services.async.ConfirmationServiceAsyncImpl
 import com.vatsense.services.async.CountryServiceAsync
 import com.vatsense.services.async.CountryServiceAsyncImpl
 import com.vatsense.services.async.CurrencyServiceAsync
@@ -99,6 +101,13 @@ class VatSenseClientAsyncImpl(private val clientOptions: ClientOptions) : VatSen
 
     /** Bulk validation: check many VAT numbers in one batch */
     override fun batches(): BatchServiceAsync = batches
+
+    private val confirmations: ConfirmationServiceAsync by lazy {
+        ConfirmationServiceAsyncImpl(clientOptionsWithUserAgent)
+    }
+
+    /** Confirmation numbers: the signed record behind each answered check */
+    override fun confirmations(): ConfirmationServiceAsync = confirmations
 
     override fun close() = clientOptions.close()
 
