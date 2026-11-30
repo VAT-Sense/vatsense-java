@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/VAT-Sense/vatsense-java/compare/v0.6.1...v0.7.0) (2026-11-30)
+
+
+### Features
+
+* confirmations lookup and confirmation_number on validate ([#12](https://github.com/VAT-Sense/vatsense-java/issues/12)) ([e259a23](https://github.com/VAT-Sense/vatsense-java/commit/e259a235fc5396ab8ed3122e6daec58f667d5103))
+
 ## [0.6.1](https://github.com/VAT-Sense/vatsense-java/compare/v0.6.0...v0.6.1) (2026-11-30)
 
 
