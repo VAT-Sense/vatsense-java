@@ -60,7 +60,7 @@ private constructor(
     class Data
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
-        private val data: JsonField<List<BatchResult>>,
+        private val results: JsonField<List<BatchResult>>,
         private val hasMore: JsonField<Boolean>,
         private val nextAfter: JsonField<Long>,
         private val additionalProperties: MutableMap<String, JsonValue>,
@@ -68,21 +68,23 @@ private constructor(
 
         @JsonCreator
         private constructor(
-            @JsonProperty("data")
+            @JsonProperty("results")
             @ExcludeMissing
-            data: JsonField<List<BatchResult>> = JsonMissing.of(),
+            results: JsonField<List<BatchResult>> = JsonMissing.of(),
             @JsonProperty("has_more")
             @ExcludeMissing
             hasMore: JsonField<Boolean> = JsonMissing.of(),
             @JsonProperty("next_after")
             @ExcludeMissing
             nextAfter: JsonField<Long> = JsonMissing.of(),
-        ) : this(data, hasMore, nextAfter, mutableMapOf())
+        ) : this(results, hasMore, nextAfter, mutableMapOf())
 
-        fun data(): List<BatchResult> = data.getRequired("data")
+        fun results(): List<BatchResult> = results.getRequired("results")
 
-        /** Returns the raw JSON value of [data]. */
-        @JsonProperty("data") @ExcludeMissing fun _data(): JsonField<List<BatchResult>> = data
+        /** Returns the raw JSON value of [results]. */
+        @JsonProperty("results")
+        @ExcludeMissing
+        fun _results(): JsonField<List<BatchResult>> = results
 
         fun hasMore(): Boolean = hasMore.getRequired("has_more")
 
@@ -111,16 +113,17 @@ private constructor(
             }
 
             return other is Data &&
-                data == other.data &&
+                results == other.results &&
                 hasMore == other.hasMore &&
                 nextAfter == other.nextAfter &&
                 additionalProperties == other.additionalProperties
         }
 
-        override fun hashCode(): Int = Objects.hash(data, hasMore, nextAfter, additionalProperties)
+        override fun hashCode(): Int =
+            Objects.hash(results, hasMore, nextAfter, additionalProperties)
 
         override fun toString() =
-            "Data{data=$data, hasMore=$hasMore, nextAfter=$nextAfter, additionalProperties=$additionalProperties}"
+            "Data{results=$results, hasMore=$hasMore, nextAfter=$nextAfter, additionalProperties=$additionalProperties}"
     }
 
     override fun equals(other: Any?): Boolean {

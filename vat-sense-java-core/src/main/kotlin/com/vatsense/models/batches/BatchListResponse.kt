@@ -60,7 +60,7 @@ private constructor(
     class Data
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
-        private val data: JsonField<List<Batch>>,
+        private val batches: JsonField<List<Batch>>,
         private val hasMore: JsonField<Boolean>,
         private val limit: JsonField<Long>,
         private val page: JsonField<Long>,
@@ -70,19 +70,21 @@ private constructor(
 
         @JsonCreator
         private constructor(
-            @JsonProperty("data") @ExcludeMissing data: JsonField<List<Batch>> = JsonMissing.of(),
+            @JsonProperty("batches")
+            @ExcludeMissing
+            batches: JsonField<List<Batch>> = JsonMissing.of(),
             @JsonProperty("has_more")
             @ExcludeMissing
             hasMore: JsonField<Boolean> = JsonMissing.of(),
             @JsonProperty("limit") @ExcludeMissing limit: JsonField<Long> = JsonMissing.of(),
             @JsonProperty("page") @ExcludeMissing page: JsonField<Long> = JsonMissing.of(),
             @JsonProperty("total") @ExcludeMissing total: JsonField<Long> = JsonMissing.of(),
-        ) : this(data, hasMore, limit, page, total, mutableMapOf())
+        ) : this(batches, hasMore, limit, page, total, mutableMapOf())
 
-        fun data(): List<Batch> = data.getRequired("data")
+        fun batches(): List<Batch> = batches.getRequired("batches")
 
-        /** Returns the raw JSON value of [data]. */
-        @JsonProperty("data") @ExcludeMissing fun _data(): JsonField<List<Batch>> = data
+        /** Returns the raw JSON value of [batches]. */
+        @JsonProperty("batches") @ExcludeMissing fun _batches(): JsonField<List<Batch>> = batches
 
         fun hasMore(): Boolean = hasMore.getRequired("has_more")
 
@@ -120,7 +122,7 @@ private constructor(
             }
 
             return other is Data &&
-                data == other.data &&
+                batches == other.batches &&
                 hasMore == other.hasMore &&
                 limit == other.limit &&
                 page == other.page &&
@@ -129,10 +131,10 @@ private constructor(
         }
 
         override fun hashCode(): Int =
-            Objects.hash(data, hasMore, limit, page, total, additionalProperties)
+            Objects.hash(batches, hasMore, limit, page, total, additionalProperties)
 
         override fun toString() =
-            "Data{data=$data, hasMore=$hasMore, limit=$limit, page=$page, total=$total, additionalProperties=$additionalProperties}"
+            "Data{batches=$batches, hasMore=$hasMore, limit=$limit, page=$page, total=$total, additionalProperties=$additionalProperties}"
     }
 
     override fun equals(other: Any?): Boolean {
