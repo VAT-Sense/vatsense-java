@@ -8,7 +8,7 @@ repositories {
 
 allprojects {
     group = "com.vatsense"
-    version = "0.6.0" // x-release-please-version
+    version = "0.6.1" // x-release-please-version
 }
 
 subprojects {
