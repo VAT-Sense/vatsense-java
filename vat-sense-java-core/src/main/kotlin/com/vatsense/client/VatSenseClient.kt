@@ -4,6 +4,7 @@ package com.vatsense.client
 
 import com.vatsense.core.ClientOptions
 import com.vatsense.services.blocking.BatchService
+import com.vatsense.services.blocking.ConfirmationService
 import com.vatsense.services.blocking.CountryService
 import com.vatsense.services.blocking.CurrencyService
 import com.vatsense.services.blocking.InvoiceService
@@ -72,6 +73,9 @@ interface VatSenseClient {
 
     /** Bulk validation: check many VAT numbers in one batch */
     fun batches(): BatchService
+
+    /** Confirmation numbers: the signed record behind each answered check */
+    fun confirmations(): ConfirmationService
 
     /**
      * Closes this client, relinquishing any underlying resources.
