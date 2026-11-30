@@ -123,7 +123,7 @@ while (true) {
     BatchResultsResponse.Data page = client.batches()
         .results(batch.id(), BatchResultsParams.builder().after(after).limit(1000).build())
         .data();
-    for (BatchResult row : page.data()) {
+    for (BatchResult row : page.results()) {
         System.out.println(row.vatNumber().orElse("") + " " + row.result().orElse(""));
     }
     if (!page.hasMore()) break;

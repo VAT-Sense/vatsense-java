@@ -127,7 +127,7 @@ internal class BatchesAndWebhooksTest {
             get(urlPathEqualTo("/batches"))
                 .willReturn(
                     okJson(
-                        """{"success":true,"code":200,"data":{"data":[$batch],"page":2,"limit":10,"total":11,"has_more":false}}"""
+                        """{"success":true,"code":200,"data":{"object":"list","batches":[$batch],"page":2,"limit":10,"total":11,"has_more":false}}"""
                     )
                 )
         )
@@ -135,7 +135,7 @@ internal class BatchesAndWebhooksTest {
             get(urlPathEqualTo("/batches/$id/results"))
                 .willReturn(
                     okJson(
-                        """{"success":true,"code":200,"data":{"data":[{"row":1,"vat_number":"GB288305674","result":"valid","confirmation_number":null}],"has_more":true,"next_after":1}}"""
+                        """{"success":true,"code":200,"data":{"object":"list","results":[{"row":1,"vat_number":"GB288305674","result":"valid","confirmation_number":null}],"has_more":true,"next_after":1}}"""
                     )
                 )
         )
@@ -159,14 +159,14 @@ internal class BatchesAndWebhooksTest {
         val page = client.batches().list(BatchListParams.builder().page(2).limit(10).build())
         verify(getRequestedFor(urlEqualTo("/batches?page=2&limit=10")))
         assertThat(page.data().total()).contains(11L)
-        assertThat(page.data().data()[0].id()).isEqualTo(id)
+        assertThat(page.data().batches()[0].id()).isEqualTo(id)
 
         val results =
             client.batches().results(id, BatchResultsParams.builder().after(0).limit(1).build())
         assertThat(results.data().hasMore()).isTrue
         assertThat(results.data().nextAfter()).contains(1L)
-        assertThat(results.data().data()[0].result()).contains("valid")
-        assertThat(results.data().data()[0].confirmationNumber()).isEmpty
+        assertThat(results.data().results()[0].result()).contains("valid")
+        assertThat(results.data().results()[0].confirmationNumber()).isEmpty
 
         assertThat(client.batches().delete(id).data().deleted()).isTrue
         verify(deleteRequestedFor(urlEqualTo("/batches/$id")))
