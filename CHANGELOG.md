@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/VAT-Sense/vatsense-java/compare/v0.6.0...v0.6.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **batches:** read list and result rows from the right fields ([#10](https://github.com/VAT-Sense/vatsense-java/issues/10)) ([8e2cca6](https://github.com/VAT-Sense/vatsense-java/commit/8e2cca6bcda6dbbd39a376c269290f9ea64e722c))
+
 ## [0.6.0](https://github.com/VAT-Sense/vatsense-java/compare/v0.5.0...v0.6.0) (2026-11-22)
 
 
